@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Bhavsar Devnag Kishorbhai, iOS Developer specializing in Swift, Objective-C, UIKit, SwiftUI, MVVM, Firebase, and SDK integration." />
+  <title>Bhavsar Devnag Kishorbhai | iOS Developer</title>
+  <style>
+    :root {
+      --ink: #15191e;
+      --text: #33414c;
+      --muted: #6b7782;
+      --line: #dbe3ea;
+      --panel: #ffffff;
+      --surface: #f5f7f9;
+      --soft: #edf2f6;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --green: #15803d;
+      --orange: #c2410c;
+      --shadow: 0 20px 50px rgba(21, 25, 30, 0.12);
+    }
+
+    body[data-theme="dark"] {
+      --ink: #f7fbff;
+      --text: #d7e0e8;
+      --muted: #98a7b5;
+      --line: #263544;
+      --panel: #111923;
+      --surface: #090e14;
+      --soft: #172231;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.07), transparent 34%),
+        linear-gradient(225deg, rgba(15, 118, 110, 0.08), transparent 32%),
+        var(--surface);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 86%, transparent);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .apple-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #ffffff;
+      background: linear-gradient(145deg, #111827, #2563eb);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .apple-mark svg {
+      width: 23px;
+      height: 23px;
+      fill: currentColor;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a,
+    .button,
+    .icon-button,
+    .filter-button,
+    .details-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a {
+      padding: 0 13px;
+    }
+
+    .nav-links a:hover,
+    .filter-button:hover,
+    .details-toggle:hover {
+      background: var(--soft);
+    }
+
+    .button,
+    .icon-button,
+    .filter-button,
+    .details-toggle {
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .button {
+      min-width: 118px;
+      padding: 0 14px;
+      box-shadow: 0 8px 18px rgba(21, 25, 30, 0.06);
+    }
+
+    .button.primary,
+    .filter-button.active {
+      border-color: transparent;
+      color: #ffffff;
+      background: var(--ink);
+    }
+
+    body[data-theme="dark"] .button.primary,
+    body[data-theme="dark"] .filter-button.active {
+      color: #0d1218;
+      background: #f7fbff;
+    }
+
+    .icon-button {
+      width: 42px;
+      padding: 0;
+    }
+
+    .button:hover,
+    .icon-button:hover,
+    .project:hover {
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 52px 20px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: center;
+      gap: 42px;
+      min-height: calc(100vh - 88px);
+      padding-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      color: var(--ink);
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin-bottom: 26px;
+      color: var(--text);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 650px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 10px 22px rgba(21, 25, 30, 0.05);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .phone-scene {
+      position: relative;
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+    }
+
+    .phone {
+      width: min(100%, 340px);
+      min-height: 650px;
+      padding: 16px;
+      border: 1px solid #9aa8b5;
+      border-radius: 44px;
+      background: #111820;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      min-height: 616px;
+      padding: 22px 18px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(37, 99, 235, 0.12), rgba(15, 118, 110, 0.08)),
+        #f9fbfc;
+      overflow: hidden;
+    }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: #64727d;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hero-apple {
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      color: #ffffff;
+      background: linear-gradient(145deg, #111827, #2563eb 58%, #0f766e);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.24);
+    }
+
+    .hero-apple svg {
+      width: 42px;
+      height: 42px;
+      fill: currentColor;
+    }
+
+    .app-card {
+      padding: 17px;
+      border: 1px solid #dde6ed;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 12px 26px rgba(23, 32, 38, 0.08);
+    }
+
+    .app-card + .app-card {
+      margin-top: 12px;
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #15191e;
+      font-weight: 900;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: #35505a;
+      background: #edf3f7;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .progress {
+      height: 8px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: #dce7ee;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      animation: loadBar 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes loadBar {
+      from { width: 48%; }
+      to { width: 92%; }
+    }
+
+    .section {
+      padding: 58px 0 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    .section-header p {
+      max-width: 680px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .panel,
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 12px 30px rgba(21, 25, 30, 0.06);
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel h3,
+    .project h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 21px;
+    }
+
+    .skills,
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--panel);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .filters {
+      margin-bottom: 18px;
+    }
+
+    .filter-button {
+      min-height: 38px;
+      padding: 0 12px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .project.is-hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .project:nth-child(2n) .badge {
+      background: var(--teal);
+    }
+
+    .project:nth-child(3n) .badge {
+      background: var(--green);
+    }
+
+    .project:nth-child(5n) .badge {
+      background: var(--orange);
+    }
+
+    .project p {
+      color: var(--text);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: auto 0 16px;
+      padding-top: 14px;
+    }
+
+    .meta span {
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .details {
+      display: none;
+      margin: 0 0 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .project.open .details {
+      display: block;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-link,
+    .details-toggle {
+      min-height: 40px;
+      width: fit-content;
+      padding: 0 13px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--panel);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 26px;
+      border-radius: 8px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #15191e, #263848);
+      box-shadow: var(--shadow);
+    }
+
+    .contact h2 {
+      margin-bottom: 6px;
+      color: #ffffff;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .contact p {
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .contact .button {
+      color: #15191e;
+      background: #ffffff;
+    }
+
+    footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .hero,
+      .about-grid,
+      .project-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .phone-scene {
+        min-height: auto;
+      }
+
+      .phone {
+        min-height: auto;
+      }
+
+      .screen {
+        min-height: 510px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        padding: 12px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      main {
+        padding: 34px 14px 52px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      .stats,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .project-top {
+        flex-direction: column;
+      }
+
+      .badge {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Bhavsar Devnag Kishorbhai home">
+        <span class="apple-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M16.4 1.7c-.9.2-1.9.8-2.5 1.6-.6.8-1 1.8-.8 2.8 1 0 2-.6 2.6-1.3.7-.8 1.1-1.9.7-3.1zM20.4 17.5c-.4.9-.6 1.3-1.1 2.1-.7 1.1-1.8 2.5-3.1 2.5-1.1 0-1.4-.7-2.9-.7s-1.8.7-3 .7c-1.3 0-2.3-1.3-3.1-2.4-2.1-3.2-2.3-7-.9-9 1-1.4 2.5-2.2 3.9-2.2s2.3.8 3.4.8c1.1 0 1.8-.8 3.4-.8 1.2 0 2.5.7 3.4 1.8-3 1.6-2.5 5.9.5 7.2z" />
+          </svg>
+        </span>
+        <span>Devnag iOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark theme">Dark</button>
+        <a class="button primary" href="mailto:your-email@example.com">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">iOS Developer</p>
+        <h1 id="hero-title">Bhavsar Devnag Kishorbhai</h1>
+        <p class="hero-copy">
+          I build iOS applications and SDK experiences with Swift, Objective-C, UIKit, MVVM, Firebase,
+          Core Data, CocoaPods, and XCFrameworks. My work spans fan engagement, banking security,
+          enterprise platforms, maintenance tools, luxury commerce, and event management.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button" href="#skills">See Skills</a>
+        </div>
+        <div class="stats" aria-label="Portfolio highlights">
+          <div class="stat">
+            <strong>6</strong>
+            <span>Major Projects</span>
+          </div>
+          <div class="stat">
+            <strong>Swift</strong>
+            <span>Primary Language</span>
+          </div>
+          <div class="stat">
+            <strong>MVVM</strong>
+            <span>Common Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-scene" aria-label="iOS development preview">
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-top">
+              <span>9:41</span>
+              <span>iOS Portfolio</span>
+            </div>
+            <div class="hero-apple" aria-label="Apple style iOS mark">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M16.4 1.7c-.9.2-1.9.8-2.5 1.6-.6.8-1 1.8-.8 2.8 1 0 2-.6 2.6-1.3.7-.8 1.1-1.9.7-3.1zM20.4 17.5c-.4.9-.6 1.3-1.1 2.1-.7 1.1-1.8 2.5-3.1 2.5-1.1 0-1.4-.7-2.9-.7s-1.8.7-3 .7c-1.3 0-2.3-1.3-3.1-2.4-2.1-3.2-2.3-7-.9-9 1-1.4 2.5-2.2 3.9-2.2s2.3.8 3.4.8c1.1 0 1.8-.8 3.4-.8 1.2 0 2.5.7 3.4 1.8-3 1.6-2.5 5.9.5 7.2z" />
+              </svg>
+            </div>
+            <div class="app-card">
+              <div class="app-title">
+                <span>Rajasthan Royals</span>
+                <span>Live</span>
+              </div>
+              <div class="chip-row">
+                <span class="chip">Firebase</span>
+                <span class="chip">Swift</span>
+                <span class="chip">MVVM</span>
+              </div>
+              <div class="progress"><span></span></div>
+            </div>
+            <div class="app-card">
+              <div class="app-title">
+                <span>Protectt.ai SDK</span>
+                <span>Secure</span>
+              </div>
+              <div class="chip-row">
+                <span class="chip">XCFramework</span>
+                <span class="chip">UI/UX</span>
+              </div>
+            </div>
+            <div class="app-card">
+              <div class="app-title">
+                <span>Enterprise Tiles</span>
+                <span>Axis Bank</span>
+              </div>
+              <div class="chip-row">
+                <span class="chip">UIKit</span>
+                <span class="chip">CocoaPods</span>
+                <span class="chip">Role Access</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Mobile work with product focus</h2>
+        </div>
+        <p>
+          I contribute across feature development, UI implementation, SDK integration, bug fixing,
+          and architecture-led iOS delivery for real-world business applications.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="panel">
+          <h3>What I Do</h3>
+          <p>
+            I develop iOS applications using Swift and Objective-C, with hands-on experience in MVVM,
+            MVC, Firebase, Core Data, CocoaPods, Singleton patterns, and XCFramework-based SDK delivery.
+          </p>
+        </article>
+        <article class="panel">
+          <h3>Domains</h3>
+          <p>
+            Fan engagement, banking security, enterprise role-based access, site maintenance management,
+            luxury wristwatch commerce, and event management workflows.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">Tools and technologies</h2>
+        </div>
+      </div>
+      <div class="skills">
+        <span class="skill">Swift</span>
+        <span class="skill">Objective-C</span>
+        <span class="skill">UIKit</span>
+        <span class="skill">SwiftUI Learning</span>
+        <span class="skill">MVVM</span>
+        <span class="skill">MVC</span>
+        <span class="skill">Firebase</span>
+        <span class="skill">Core Data</span>
+        <span class="skill">CocoaPods</span>
+        <span class="skill">XCFramework</span>
+        <span class="skill">Singleton</span>
+        <span class="skill">SDK Integration</span>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-title">Selected iOS work</h2>
+        </div>
+        <p>Filter projects by domain, then open each card to see the contribution focus.</p>
+      </div>
+
+      <div class="filters" aria-label="Project filters">
+        <button class="filter-button active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="consumer">Consumer Apps</button>
+        <button class="filter-button" type="button" data-filter="banking">Banking</button>
+        <button class="filter-button" type="button" data-filter="enterprise">Enterprise</button>
+        <button class="filter-button" type="button" data-filter="commerce">Commerce</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <article class="project" data-category="consumer">
+          <div class="project-top">
+            <h3>Rajasthan Royals</h3>
+            <span class="badge">Team Size: 1</span>
+          </div>
+          <p>
+            Fan engagement mobile app for an IPL team with multimedia content, player details,
+            live score updates, video and reels search, ticket booking, and merchandise store features.
+          </p>
+          <div class="meta">
+            <span>Skills: MVVM, Firebase, Swift, CocoaPods</span>
+            <span>Duration: 6 months</span>
+          </div>
+          <div class="details">Contribution focus: video and reels search, player detail screens, live updates, ticket booking flows, and store integration.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+            <a class="project-link" href="https://apps.apple.com/in/app/rajasthan-royals/id1460354209" target="_blank" rel="noopener">Open App Store</a>
+          </div>
+        </article>
+
+        <article class="project" data-category="banking">
+          <div class="project-top">
+            <h3>Protectt.ai SDK</h3>
+            <span class="badge">Team Size: 4</span>
+          </div>
+          <p>
+            Security SDK for the banking domain. Worked on UI/UX development, client-side integration,
+            and bug fixing for SDK and interface components.
+          </p>
+          <div class="meta">
+            <span>Skills: MVVM, Singleton, Swift, XCFramework</span>
+            <span>Duration: 10 months</span>
+          </div>
+          <div class="details">Contribution focus: SDK interface components, client integration support, UI polish, and stability fixes across banking use cases.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+          </div>
+        </article>
+
+        <article class="project" data-category="banking enterprise">
+          <div class="project-top">
+            <h3>EngagePro</h3>
+            <span class="badge">Team Size: 2</span>
+          </div>
+          <p>
+            Unified platform for Axis Bank in-house applications with role-based access control.
+            Built and enhanced tiles for notifications, product calendar, calculators, and announcements.
+          </p>
+          <div class="meta">
+            <span>Skills: MVVM, Swift, CocoaPods</span>
+            <span>Duration: 6 months</span>
+          </div>
+          <div class="details">Contribution focus: interactive tile development, role-based feature access, notification tile, calculator tile, and announcement experiences.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+          </div>
+        </article>
+
+        <article class="project" data-category="enterprise">
+          <div class="project-top">
+            <h3>RG Snag</h3>
+            <span class="badge">Team Size: 2</span>
+          </div>
+          <p>
+            Online site maintenance management app that improves coordination between clients, site
+            managers, and subcontractors through task tracking, communication, and status updates.
+          </p>
+          <div class="meta">
+            <span>Skills: MVVM, Core Data, Swift</span>
+            <span>Duration: 1 year</span>
+          </div>
+          <div class="details">Contribution focus: Core Data workflows, task status screens, local persistence, maintenance coordination, and communication flows.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+            <a class="project-link" href="https://itunes.apple.com/in/app/rg-snag/id1050147342?mt=8" target="_blank" rel="noopener">Open App Store</a>
+          </div>
+        </article>
+
+        <article class="project" data-category="commerce consumer">
+          <div class="project-top">
+            <h3>Essential Watches</h3>
+            <span class="badge">Team Size: 2</span>
+          </div>
+          <p>
+            Luxury wristwatch shopping app with premium brand listings, high-definition images,
+            detailed videos, watch search requests, and customer inquiry flows.
+          </p>
+          <div class="meta">
+            <span>Skills: MVC, Objective-C, CocoaPods</span>
+            <span>Duration: 6 months</span>
+          </div>
+          <div class="details">Contribution focus: Objective-C screens, product browsing, media-rich listings, inquiry flows, and CocoaPods-based app maintenance.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+            <a class="project-link" href="https://itunes.apple.com/us/app/essential-watches-luxury-brand/id967166613?mt=8" target="_blank" rel="noopener">Open App Store</a>
+          </div>
+        </article>
+
+        <article class="project" data-category="enterprise">
+          <div class="project-top">
+            <h3>EMS</h3>
+            <span class="badge">Team Size: 3</span>
+          </div>
+          <p>
+            Event Management System for event planning, client requirements, and marketing activities,
+            including Google Calendar integration for event creation and notifications.
+          </p>
+          <div class="meta">
+            <span>Skills: MVVM, Swift, CocoaPods</span>
+            <span>Duration: 6 months</span>
+          </div>
+          <div class="details">Contribution focus: event creation workflows, calendar-based notifications, requirement tracking, and marketing activity management.</div>
+          <div class="project-actions">
+            <button class="details-toggle" type="button">More Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Let's build something useful.</h2>
+          <p>Available for iOS app development, SDK integration, UI implementation, and Swift-based mobile work.</p>
+        </div>
+        <a class="button" href="mailto:your-email@example.com">Email Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bhavsar Devnag Kishorbhai. Built as a static portfolio website.</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const projects = document.querySelectorAll(".project");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.dataset.theme === "dark";
+      document.body.dataset.theme = isDark ? "light" : "dark";
+      themeToggle.textContent = isDark ? "Dark" : "Light";
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        projects.forEach((project) => {
+          const categories = project.dataset.category.split(" ");
+          project.classList.toggle("is-hidden", filter !== "all" && !categories.includes(filter));
+        });
+      });
+    });
+
+    projects.forEach((project) => {
+      const toggle = project.querySelector(".details-toggle");
+
+      toggle.addEventListener("click", () => {
+        const isOpen = project.classList.toggle("open");
+        toggle.textContent = isOpen ? "Hide Details" : "More Details";
+      });
+    });
+  </script>
+</body>
+</html>
